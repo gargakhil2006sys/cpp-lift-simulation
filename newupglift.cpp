@@ -3,7 +3,28 @@
 using namespace std;
 class lift
 {
+    int c;
 public:
+    void sif(){//It's a Setter fn takes i/p current floor & also check conditions 
+        cout << "Enter current floor number : ";
+        cin >> c;
+        
+        if (c > 9 || c < 0)
+        {
+            cout << "Invalid floor number";
+            
+        }
+        cout << "Current Floor : " << c << endl;
+        
+    }
+    int returncurrentfloor(){//Getter
+        return c;
+     }
+     void update(int akad){
+        c = akad;
+     }
+
+
 
     void printmessage(int a){
         if(a == 0){
@@ -32,8 +53,13 @@ public:
        
         for (int i = c; i <= n; i++)
         {
-            sleep(2);
-            cout << i << endl;
+            sleep(1);
+            if(i <= n){
+            cout << i <<  endl;
+            }
+            if(i < n){
+            cout << "↑" << endl;
+            }
                 }
                 printmessage(n);
             }
@@ -41,56 +67,72 @@ public:
 void downfall(int c , int n){
         
         
-        for (int j = n; j >= c; j--)
+        for (int j = c; j >= n; j--)
         {
-            sleep(2);
+            sleep(1);
+            if(j >= n){
             cout << j << endl;
+            }
+            if(j>n){
             cout << "↓" << endl;
+            }
         }
 
-        printmessage(c);
-    }
-        
+        printmessage(n);
+    }     
 
 };
 
 int main()
 {
-    cout << "              * This Building has 10 Floors(0-9) *            " << endl;
+    cout << "                   * This Building has 10 Floors(0-9) *            " << endl;
     lift l1;
-     cout << "Enter current floor number : ";
-        int c;
-        cin >> c;
-        if (c > 9 || c < 0)
-        {
-            cout << "Invalid floor number";
-            return 0;
-        }
-        cout << "You current floor is : " << c << endl;
+     l1.sif();
+     int val = l1.returncurrentfloor();
+
+     
+        int target = 0;
+
+        while(target != 2){
+            
+
+            cout << "1. Use lift" << endl;
+            cout << "2. Exit" << endl;
+
+            cin >> target;
+            if(target == 1){
          
         cout << "Enter the destination floor : ";
         int n;
         cin >> n;
-        if(n == c){
+        if(n == val){
             cout << "You are already on this floor" << endl;
-            return 0;
+            continue ;
         }
         else if(n <= 9 && n >= 0){
-            if(n > c){
-                l1.upfloor(c,n);
+            if(n > val){
+                l1.upfloor(val,n);
             }
-            else if(n < c){
-                l1.downfall(c,n);
+            else if(n < val){
+                l1.downfall(val,n);
             }
-            else {
-            cout << "You are already on this floor" << endl;
-            return 0;
-        }
+            
+        val = n;
         }
         else {
             cout << "Invalid Floor No." << endl;
-            return 0;
+            continue ;
         }
+        
+    }
+    
+    else if(target == 2){
+        cout << "Exiting..." ;
+    }else{
+        cout << "invalid";
+    }
+    
+    }
     
     return 0;
-}
+}   
