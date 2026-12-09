@@ -6,14 +6,16 @@ class lift
     int c;
 public:
     void sif(){//It's a Setter fn takes i/p current floor & also check conditions 
+        
         cout << "Enter current floor number : ";
         cin >> c;
-        
+        while(c > 9 || c < 0){
         if (c > 9 || c < 0)
         {
             cout << "Invalid floor number";
             
         }
+    }
         cout << "Current Floor : " << c << endl;
         
     }
@@ -23,8 +25,6 @@ public:
      void update(int akad){
         c = akad;
      }
-
-
 
     void printmessage(int a){
         if(a == 0){
@@ -89,13 +89,11 @@ int main()
     lift l1;
      l1.sif();
      int val = l1.returncurrentfloor();
-
      
         int target = 0;
 
         while(target != 2){
-            
-
+        
             cout << "1. Use lift" << endl;
             cout << "2. Exit" << endl;
 
@@ -117,7 +115,8 @@ int main()
                 l1.downfall(val,n);
             }
             
-        val = n;
+        l1.update(n);
+        val = l1.returncurrentfloor();
         }
         else {
             cout << "Invalid Floor No." << endl;
