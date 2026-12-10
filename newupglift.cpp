@@ -11,10 +11,6 @@ public:
         
     }
 
-
-
-
-
     int returncurrentfloor(){//Getter
         return c;
      }
