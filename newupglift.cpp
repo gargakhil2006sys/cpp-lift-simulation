@@ -4,15 +4,25 @@ using namespace std;
 class lift
 {
     int c;
+    bool emergency = false;
 public:
-    lift(int curr){
+    lift(int curr){//paramaterized constructor
         c = curr;
         cout << "current floor :" << c << endl;
         
     }
+    void activateEmergency(){
+        emergency = true;
+    }
+    void ResetEmergency(){
+        emergency = false;
+    }
+    bool isEmergencyActive(){
+        
+        return emergency;
 
-
-
+    }
+    
 
 
     int returncurrentfloor(){//Getter
@@ -95,13 +105,16 @@ int main()
      
         int target = 0;
 
-        while(target != 2){
+        while(target != 4){
         
             cout << "1. Use lift" << endl;
-            cout << "2. Exit" << endl;
+            cout << "2. Emergency Stop\n";
+            cout << "3. Reset Emergency\n";
+            cout << "4. Exit" << endl;
 
             cin >> target;
             if(target == 1){
+                if(!l1.isEmergencyActive()){
          
         cout << "Enter the destination floor : ";
         int n;
@@ -109,6 +122,7 @@ int main()
         if(n == val){
             cout << "You are already on this floor" << endl;
             continue ;
+        
         }
         else if(n <= 9 && n >= 0){
             if(n > val){
@@ -127,8 +141,15 @@ int main()
         }
         
     }
-    
+}
     else if(target == 2){
+        l1.activateEmergency();
+    }
+    else if(target == 3){
+        l1.ResetEmergency();
+    }
+    
+    else if(target == 4){
         cout << "Exiting..." ;
     }else{
         cout << "invalid";
