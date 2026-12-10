@@ -5,20 +5,16 @@ class lift
 {
     int c;
 public:
-    void sif(){//It's a Setter fn takes i/p current floor & also check conditions 
-        
-        cout << "Enter current floor number : ";
-        cin >> c;
-        while(c > 9 || c < 0){
-        if (c > 9 || c < 0)
-        {
-            cout << "Invalid floor number";
-            
-        }
-    }
-        cout << "Current Floor : " << c << endl;
+    lift(int curr){
+        c = curr;
+        cout << "current floor :" << c << endl;
         
     }
+
+
+
+
+
     int returncurrentfloor(){//Getter
         return c;
      }
@@ -54,9 +50,7 @@ public:
         for (int i = c; i <= n; i++)
         {
             sleep(1);
-            if(i <= n){
             cout << i <<  endl;
-            }
             if(i < n){
             cout << "↑" << endl;
             }
@@ -70,9 +64,7 @@ void downfall(int c , int n){
         for (int j = c; j >= n; j--)
         {
             sleep(1);
-            if(j >= n){
             cout << j << endl;
-            }
             if(j>n){
             cout << "↓" << endl;
             }
@@ -86,8 +78,19 @@ void downfall(int c , int n){
 int main()
 {
     cout << "                   * This Building has 10 Floors(0-9) *            " << endl;
-    lift l1;
-     l1.sif();
+    
+    cout << "Enter current floor number : ";
+    int T;    
+    cin >> T;
+
+        while(T > 9 || T < 0){
+        
+           
+            cout << "Invalid floor number\n";
+            cout << "Enter current floor no. again :";
+            cin >> T;
+        }
+     lift l1(T);
      int val = l1.returncurrentfloor();
      
         int target = 0;
