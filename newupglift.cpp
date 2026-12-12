@@ -12,9 +12,11 @@ public:
         
     }
     void activateEmergency(){
+        cout << "Emergency Stop Activated!" << endl;
         emergency = true;
     }
     void ResetEmergency(){
+        cout << "Emergency mode deactivated. \nLift is ready to use." << endl;
         emergency = false;
     }
     bool isEmergencyActive(){
@@ -114,6 +116,9 @@ int main()
 
             cin >> target;
             if(target == 1){
+                if(l1.isEmergencyActive()){
+                cout << "Lift is unavailable. Emergency mode is active." << endl;
+                }
                 if(!l1.isEmergencyActive()){
          
         cout << "Enter the destination floor : ";
